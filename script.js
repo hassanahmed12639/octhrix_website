@@ -72,17 +72,33 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Service items dropdown functionality
+    // Service accordion functionality - only one section open at a time
     const serviceListItems = document.querySelectorAll('.service-list-item');
     
-    serviceListItems.forEach(item => {
+    serviceListItems.forEach((item, index) => {
         const header = item.querySelector('.service-item-header');
-        const arrow = item.querySelector('.service-arrow');
+        const body = item.querySelector('.service-item-body');
         
-        if (header && arrow) {
-            header.addEventListener('click', function() {
-                // Toggle active class on the item
-                item.classList.toggle('active');
+        if (header) {
+            header.addEventListener('click', function(e) {
+                e.preventDefault();
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                serviceListItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item with animation trigger
+                if (isActive) {
+                    item.classList.remove('active');
+                } else {
+                    // Force reflow to ensure animation triggers
+                    void item.offsetHeight;
+                    item.classList.add('active');
+                }
             });
         }
     });

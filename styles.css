@@ -436,29 +436,37 @@ body {
     position: absolute;
     top: 2233px;
     left: 206px;
-    width: 897px;
-    height: 193px;
+    width: 1496px;
+    height: auto;
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+}
+
+.about-left {
+    flex: 0 0 auto;
+    width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
 .about-text {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 897px;
-    height: 155px;
     font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 40px;
     line-height: 51.6px;
     letter-spacing: -0.05em;
     color: #000000;
+    margin: 0;
+    padding: 0;
+}
+
+.about-text em {
     font-style: italic;
 }
 
 .btn-book-slot {
-    position: absolute;
-    top: 193px;
-    left: 0;
     width: 129px;
     height: 50px;
     background-color: #000000;
@@ -471,6 +479,59 @@ body {
     letter-spacing: -0.05em;
     color: #FFFFFF;
     cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.btn-book-slot:hover {
+    opacity: 0.8;
+}
+
+.about-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 21.78px;
+    letter-spacing: -0.05em;
+    color: #000000;
+    text-transform: uppercase;
+    margin: 0;
+    padding: 0;
+}
+
+.about-right {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.about-right > div:first-of-type {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 371px;
+}
+
+.about-description {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 28px;
+    letter-spacing: -0.05em;
+    color: #373737;
+    margin: 0;
+    padding: 0;
+}
+
+.about-image {
+    width: 283px;
+    height: 325px;
+    background-image: url('images/design-studio-image.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    flex-shrink: 0;
 }
 
 /* Services Section */
@@ -551,45 +612,28 @@ body {
 .service-list-item {
     position: relative;
     width: 100%;
-    padding: 13px 0;
-    border-bottom: 1px solid #6F6F6F;
+    border-bottom: 1px solid #E0E0E0;
     font-family: 'Inter', sans-serif;
     color: #000000;
+    transition: all 0.3s ease;
 }
 
 .service-list-item:last-child {
     border-bottom: none;
 }
 
-.service-list-item-first {
-    padding-bottom: 20px;
-}
-
-.service-list-item-first .service-item-description {
-    max-height: 200px;
-    opacity: 1;
-    margin-top: 8px;
-    padding-bottom: 12px;
-}
-
 .service-item-header {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 0;
+    justify-content: space-between;
+    padding: 20px 0;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: opacity 0.2s ease;
+    user-select: none;
 }
 
 .service-item-header:hover {
-    opacity: 0.8;
-}
-
-.service-number {
-    font-weight: 600;
-    font-size: 20px;
-    line-height: 30px;
-    letter-spacing: -0.05em;
+    opacity: 0.7;
 }
 
 .service-name {
@@ -597,7 +641,7 @@ body {
     font-size: 20px;
     line-height: 30px;
     letter-spacing: -0.05em;
-    flex: 1;
+    color: #000000;
 }
 
 .service-arrow {
@@ -605,39 +649,59 @@ body {
     font-size: 20px;
     line-height: 30px;
     color: #000000;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     display: inline-block;
+    transform-origin: center;
 }
 
 .service-list-item.active .service-arrow {
     transform: rotate(90deg);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-item-body {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.15s,
+                padding-top 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                padding-bottom 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-list-item.active .service-item-body {
+    max-height: 500px;
+    opacity: 1;
+    padding-top: 16px;
+    padding-bottom: 24px;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s,
+                padding-top 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                padding-bottom 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .service-item-description {
     margin: 0;
     padding: 0;
-    margin-left: 28px;
-    margin-top: 0;
     font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 18px;
     line-height: 28px;
     letter-spacing: -0.05em;
     color: #6F6F6F;
-    width: calc(100% - 28px);
-    max-height: 0;
-    overflow: hidden;
     opacity: 0;
-    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
-                opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-                margin-top 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(-8px);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s,
+                transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
 }
 
 .service-list-item.active .service-item-description {
-    max-height: 200px;
     opacity: 1;
-    margin-top: 8px;
-    padding-bottom: 12px;
+    transform: translateY(0);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s,
+                transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
 }
 
 .service-image {
@@ -651,74 +715,34 @@ body {
 }
 
 /* Design Studio Section */
-.design-studio {
-    position: absolute;
-    top: 2741px;
-    left: 207px;
-    width: 1496px;
-    height: 325px;
-}
-
-.design-studio-label {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 195px;
-    height: 22px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 21.78px;
-    letter-spacing: -0.05em;
-    color: #000000;
-}
-
-.design-studio-text {
-    position: absolute;
-    top: 0;
-    left: 761px;
-    width: 371px;
-    height: 207px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 28px;
-    letter-spacing: -0.05em;
-    color: #373737;
-}
-
-.design-studio-image {
-    position: absolute;
-    top: 0;
-    left: 1213px;
-    width: 283px;
-    height: 325px;
-    background-image: url('images/design-studio-image.png');
-    background-size: cover;
-    background-position: center;
-}
 
 /* Case Studies Section */
 .case-studies {
     position: absolute;
-    top: 4072px;
+    top: 3400px;
     left: 206px;
     width: 1509px;
     height: 1805px;
 }
 
+.case-studies-header {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0;
+}
+
 .case-studies .section-title {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 538px;
-    height: 116px;
     font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 48px;
     line-height: 57.6px;
     letter-spacing: -0.05em;
     color: #000000;
+    margin: 0;
+    padding: 0;
 }
 
 .case-studies-grid {
@@ -730,16 +754,19 @@ body {
     display: grid;
     grid-template-columns: 737px 737px;
     grid-template-rows: 492px 492px;
-    gap: 0;
+    gap: 35px;
 }
 
 .case-study-item {
     position: relative;
+    width: 737px;
+    height: 492px;
+    overflow: hidden;
 }
 
 .case-study-image {
-    width: 737px;
-    height: 492px;
+    width: 100%;
+    height: 100%;
     background-size: cover;
     background-position: center;
 }
@@ -765,27 +792,11 @@ body {
     bottom: 0;
     left: 0;
     width: 100%;
-    padding: 20px;
-    background: transparent;
-}
-
-.case-study-arrow {
-    font-size: 20px;
-    color: #000000;
-    margin-bottom: 10px;
-    display: inline-block;
-    width: 20px;
-    height: 14px;
-}
-
-.case-study-title {
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 28px;
-    line-height: 33.6px;
-    letter-spacing: -0.05em;
-    color: #000000;
-    margin-bottom: 8px;
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .case-study-brand {
@@ -795,7 +806,19 @@ body {
     line-height: 24px;
     letter-spacing: -0.05em;
     color: #000000;
-    margin-bottom: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.case-study-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 33.6px;
+    letter-spacing: -0.05em;
+    color: #000000;
+    margin: 0;
+    padding: 0;
 }
 
 .case-study-link {
@@ -806,17 +829,24 @@ body {
     letter-spacing: -0.05em;
     color: #000000;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.case-study-arrow {
+    display: inline-block;
+    font-size: 16px;
+    line-height: 24px;
 }
 
 .btn-view-all {
-    position: absolute;
-    top: 175px;
-    left: 1391px;
     width: 106px;
     height: 50px;
     background-color: #000000;
     border: none;
-    border-radius: 50px;
+    border-radius: 0;
     font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 16px;
@@ -824,6 +854,9 @@ body {
     letter-spacing: -0.05em;
     color: #FFFFFF;
     cursor: pointer;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
 }
 
 /* Brand Slider Section */
