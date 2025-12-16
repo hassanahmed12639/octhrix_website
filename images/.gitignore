@@ -1,0 +1,22 @@
+# Node / packages
+node_modules
+npm-debug.log
+
+# Build folders
+dist
+build
+.next
+out
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode
+.cursor

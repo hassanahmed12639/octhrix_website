@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Add hover effects for interactive elements
-    const interactiveElements = document.querySelectorAll('.btn-get-quote, .btn-schedule, .btn-quote-free, .btn-book-slot, .btn-view-all, .btn-clutch-reviews, .btn-start-project');
+    const interactiveElements = document.querySelectorAll('.btn-get-quote, .btn-schedule, .btn-quote-free, .btn-book-slot, .btn-view-all, .btn-clutch-reviews, .btn-start-project, .btn-lets-discuss');
     
     interactiveElements.forEach(element => {
         element.addEventListener('mouseenter', function() {
@@ -102,4 +102,70 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     });
+
+    // Testimonials Carousel Functionality
+    const testimonialsCarousel = document.querySelector('.testimonials-carousel');
+    const testimonialsTrack = document.querySelector('.testimonials-track');
+    const navArrowButtons = document.querySelectorAll('.nav-arrow-btn');
+    
+    if (testimonialsCarousel && testimonialsTrack) {
+        // Calculate scroll distance (one card width + gap)
+        const cardWidth = 380; // Base card width
+        const gap = 24;
+        const scrollDistance = cardWidth + gap;
+        
+        // Arrow button navigation - scroll forward
+        navArrowButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                testimonialsCarousel.scrollBy({
+                    left: scrollDistance,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        testimonialsCarousel.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        
+        testimonialsCarousel.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe left - scroll right
+                    testimonialsCarousel.scrollBy({
+                        left: scrollDistance,
+                        behavior: 'smooth'
+                    });
+                } else {
+                    // Swipe right - scroll left
+                    testimonialsCarousel.scrollBy({
+                        left: -scrollDistance,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        }
+        
+        // Mouse wheel horizontal scrolling
+        testimonialsCarousel.addEventListener('wheel', function(e) {
+            if (e.deltaY !== 0) {
+                e.preventDefault();
+                testimonialsCarousel.scrollLeft += e.deltaY;
+            }
+        }, { passive: false });
+    }
 });
